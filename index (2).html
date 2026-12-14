@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Laureates Home Tuition | Private Tutoring in Accra &amp; Online</title>
+  <meta name="description" content="Personalized one-on-one coaching across IB, Cambridge, and GES curricula—plus SAT, IELTS, Home Schooling, and general exam preparation in Accra and online." />
+  <style>
+    :root {
+      --navy: #0F1C3F;
+      --navy-light: #182B5C;
+      --gold: #C8A158;
+      --gold-light: #E2C486;
+      --cream: #FAF8F3;
+      --white: #FFFFFF;
+      --text-dark: #1E2433;
+      --text-muted: #525B70;
+      --border: #E5DFD3;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      background-color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(15, 28, 63, 0.08);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 52px; height: 52px; flex-shrink: 0; }
+    .brand-text h1 { font-size: 1.15rem; color: var(--navy); line-height: 1.15; font-weight: 800; }
+    .brand-text span {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1.6px; color: var(--gold); text-transform: uppercase;
+    }
+    nav { display: flex; align-items: center; gap: 20px; }
+    nav a.nav-link { font-size: 0.93rem; font-weight: 600; color: var(--navy); transition: color 0.2s; }
+    nav a.nav-link:hover { color: var(--gold); }
+    .btn-nav {
+      background-color: var(--navy); color: var(--white); border: 2px solid var(--gold);
+      padding: 10px 20px; border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-nav:hover { background-color: var(--gold); color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 64px 20px;
+    }
+    .hero-grid {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px; align-items: center;
+    }
+    .badge {
+      display: inline-block; background-color: rgba(200, 161, 88, 0.18);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      padding: 6px 14px; border-radius: 50px; font-size: 0.82rem;
+      font-weight: 700; letter-spacing: 0.6px; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 2.45rem; line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
+    .hero h2 span { color: var(--gold-light); }
+    .hero p { font-size: 1.05rem; color: #E2E8F0; margin-bottom: 26px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    .btn-primary {
+      background-color: var(--gold); color: var(--navy); padding: 14px 26px;
+      border-radius: 50px; font-weight: 800; font-size: 0.98rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .btn-primary:hover { background-color: var(--gold-light); transform: translateY(-1px); }
+    .btn-whatsapp-hero {
+      background-color: var(--whatsapp); color: #082413; padding: 14px 26px;
+      border-radius: 50px; font-weight: 800; font-size: 0.98rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .btn-whatsapp-hero:hover { background-color: var(--whatsapp-dark); color: var(--white); transform: translateY(-1px); }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; color: var(--gold-light); font-weight: 700; }
+
+    /* Overview Card */
+    .overview-card {
+      background-color: var(--white); color: var(--text-dark);
+      border-radius: 18px; padding: 26px; border: 3px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .overview-card h3 {
+      color: var(--navy); font-size: 1.2rem; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 2px solid var(--cream);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .overview-item {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #F0ECE1; font-size: 0.92rem;
+    }
+    .overview-item:last-of-type { border-bottom: none; }
+    .overview-label { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .overview-val { text-align: right; color: var(--text-muted); font-weight: 600; }
+    .call-banner {
+      margin-top: 16px; background-color: var(--cream); border: 1.5px solid var(--gold);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .call-banner span {
+      display: block; font-size: 0.75rem; font-weight: 800;
+      letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .call-banner a { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+
+    /* Sections */
+    section { padding: 64px 20px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 42px; }
+    .section-header span {
+      color: var(--gold); font-weight: 800; font-size: 0.85rem;
+      letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .section-header h2 { font-size: 2rem; color: var(--navy); margin: 6px 0 12px; font-weight: 800; }
+    .section-header p { color: var(--text-muted); font-size: 1rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+
+    .card {
+      background-color: var(--white); border-radius: 16px; padding: 26px;
+      border: 1.5px solid var(--border); box-shadow: 0 6px 18px rgba(15, 28, 63, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .card-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .check-badge {
+      background-color: var(--gold); color: var(--navy); width: 28px; height: 28px;
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.9rem;
+    }
+    .card-tag {
+      display: inline-block; background-color: var(--navy); color: var(--gold-light);
+      font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px;
+    }
+    .card h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
+    .card ul { list-style: none; margin-top: 10px; }
+    .card ul li {
+      padding: 5px 0; color: var(--text-muted); font-size: 0.94rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card ul li::before { content: "✓"; color: var(--gold); font-weight: 900; }
+
+    .alt-bg { background-color: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .subject-pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .subject-pill {
+      background-color: var(--cream); border: 1px solid var(--border);
+      color: var(--navy); font-size: 0.86rem; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+    }
+    .subject-note { text-align: center; margin-top: 28px; color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Contact / Booking */
+    .booking-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: start; }
+    .contact-info-card {
+      background-color: var(--navy); color: var(--white);
+      border-radius: 18px; padding: 32px; border: 2px solid var(--gold);
+    }
+    .contact-info-card h3 { font-size: 1.5rem; margin-bottom: 12px; color: var(--gold-light); }
+    .contact-info-card p { color: #CBD5E1; margin-bottom: 24px; font-size: 0.95rem; }
+    .contact-method {
+      background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(200, 161, 88, 0.35);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .contact-method strong {
+      display: block; font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--gold-light); margin-bottom: 4px;
+    }
+    .contact-method a, .contact-method span { font-size: 1rem; font-weight: 700; color: var(--white); }
+
+    .form-card {
+      background-color: var(--white); border-radius: 18px; padding: 32px;
+      border: 2px solid var(--gold); box-shadow: 0 12px 30px rgba(15, 28, 63, 0.07);
+    }
+    .form-card h3 { color: var(--navy); font-size: 1.4rem; margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #D5CEC0; border-radius: 10px;
+      font-size: 0.95rem; font-family: inherit; color: var(--text-dark);
+      background-color: #FCFBF9; transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); background-color: var(--white); }
+
+    .button-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .btn-submit-email {
+      background-color: var(--navy); color: var(--white); border: 2px solid var(--gold);
+      border-radius: 50px; padding: 14px 20px; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn-submit-email:hover { background-color: var(--navy-light); transform: translateY(-1px); }
+    .btn-submit-whatsapp {
+      background-color: var(--whatsapp); color: #062110; border: 2px solid #1BA851;
+      border-radius: 50px; padding: 14px 20px; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn-submit-whatsapp:hover { background-color: var(--whatsapp-dark); color: var(--white); transform: translateY(-1px); }
+
+    .form-note { margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); text-align: center; }
+    .form-status {
+      display: none; margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 600; text-align: center;
+    }
+    .form-status.success { display: block; background-color: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; }
+    .form-status.error { display: block; background-color: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    footer {
+      background-color: var(--navy); color: #CBD5E1; text-align: center;
+      padding: 32px 20px; border-top: 3px solid var(--gold); font-size: 0.9rem;
+    }
+    footer strong { color: var(--gold-light); }
+
+    .floating-wa {
+      position: fixed; bottom: 22px; right: 22px; background-color: var(--whatsapp);
+      color: #062110; font-weight: 800; font-size: 0.92rem; padding: 13px 20px;
+      border-radius: 50px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); z-index: 999;
+      display: flex; align-items: center; gap: 8px; border: 2px solid var(--white); transition: transform 0.2s;
+    }
+    .floating-wa:hover { transform: scale(1.04); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .booking-grid { grid-template-columns: 1fr; }
+      nav a.nav-link { display: none; }
+      .hero h2 { font-size: 1.95rem; }
+      .form-row, .button-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0F1C3F" stroke="#C8A158" stroke-width="3"/>
+          <path d="M32 16L14 25L32 34L50 25L32 16Z" fill="#C8A158"/>
+          <path d="M21 29.5V38.5C21 41.5 26 44 32 44C38 44 43 41.5 43 38.5V29.5L32 35L21 29.5Z" fill="#E2C486"/>
+          <path d="M16 44C20 49 26 51 32 51C38 51 44 49 48 44" stroke="#C8A158" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>The Laureates</h1>
+          <span>Home Tuition</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#levels" class="nav-link">School Levels</a>
+        <a href="#curricula" class="nav-link">Curricula &amp; Exams</a>
+        <a href="#subjects" class="nav-link">Subjects</a>
+        <a href="#formats" class="nav-link">Accra &amp; Online</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn-nav">Book a Tutor</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">Available in Accra &amp; Online</div>
+        <h2>Quality Home Tuition for <span>Academic Excellence</span></h2>
+        <p>
+          Personalized one-on-one coaching across IB, Cambridge, and GES curricula—plus SAT, IELTS, Home Schooling, and general exam preparation in Accra and online.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Request a Tutor Now</a>
+          <a href="https://wa.me/233503137297?text=Hello%20The%20Laureates%20Home%20Tuition%2C%20I%20would%20like%20to%20inquire%20about%20a%20tutor." target="_blank" rel="noopener" class="btn-whatsapp-hero">
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <div class="trust-row">
+          <span>✓ Trusted Tutors</span>
+          <span>✓ Flexible Scheduling</span>
+          <span>✓ Proven Results</span>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <h3>
+          <span>Program Overview</span>
+          <span style="color: var(--gold); font-size: 0.85rem;">Accra &amp; Online</span>
+        </h3>
+        <div class="overview-item">
+          <span class="overview-label">School Levels</span>
+          <span class="overview-val">Primary, Secondary &amp; A-Level</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Cambridge</span>
+          <span class="overview-val">Checkpoint, IGCSE, AS / A-Level</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">IB Continuum</span>
+          <span class="overview-val">PYP, MYP &amp; DP</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">GES</span>
+          <span class="overview-val">BECE &amp; WASSCE</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Exams &amp; Programs</span>
+          <span class="overview-val">SAT, IELTS, Online Tuition, Home Schooling &amp; General Exam Preparation</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Locations</span>
+          <span class="overview-val">In-Person (Accra) &amp; Online</span>
+        </div>
+
+        <div class="call-banner">
+          <span>Contact Us Now</span>
+          <a href="tel:+233503137297">0503137297</a> &nbsp;&bull;&nbsp; <a href="tel:+233554808517">0554808517</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- School Levels -->
+  <section id="levels">
+    <div class="container">
+      <div class="section-header">
+        <span>Suitable For</span>
+        <h2>All School Levels</h2>
+        <p>Structured one-on-one tuition customized to your child's school curriculum, pace, and academic targets.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>Primary</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>Strong foundations in Numeracy, Literacy, Science, and study habits to help young learners thrive early and enjoy learning.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>Secondary (Upper &amp; Lower)</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>Focused subject mastery across JHS and SHS / High School grades, bridging knowledge gaps and preparing students for major exams.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>AS / A-Level</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>In-depth analytical coaching, past-paper practice, and exam technique for advanced sixth-form students aiming for top university placements.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>PYP (IB Primary Years)</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>Inquiry-based guidance building core literacy, numeracy, and curiosity for International Baccalaureate primary learners.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>MYP (IB Middle Years)</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>Structured subject support, interdisciplinary project guidance, and assessment preparation for IB middle school students.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>DP (IB Diploma)</h3>
+            <span class="check-badge">✓</span>
+          </div>
+          <p>Rigorous SL &amp; HL subject tutoring, Internal Assessment (IA) support, and exam strategy for IB Diploma candidates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curricula & Exams -->
+  <section id="curricula" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span>Curricula, Exams &amp; Programs</span>
+        <h2>What We Offer</h2>
+        <p>Specialized guidance across IB, Cambridge, GES national exams, international tests, and personalized home schooling.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">IB Continuum</span>
+          <h3>IB (PYP, MYP &amp; DP)</h3>
+          <p>Complete support across the International Baccalaureate continuum, internal assessments, coursework, and final exams.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Cambridge Assessment</span>
+          <h3>Cambridge (Checkpoint, IGCSE, AS/A-Level)</h3>
+          <p>Comprehensive syllabus coverage and past-paper mastery for Cambridge Primary/Lower Secondary Checkpoint, IGCSE, and AS/A-Levels.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">National Curriculum</span>
+          <h3>GES (BECE &amp; WASSCE)</h3>
+          <p>Intensive core and elective subject preparation tailored to Ghana Education Service syllabi and WAEC marking schemes.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">International Tests</span>
+          <h3>SAT &amp; IELTS</h3>
+          <p>Targeted strategies, timed practice tests, and skill coaching in Math, Reading, Writing, Listening, and Speaking for global admissions.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Full Curriculum</span>
+          <h3>Home Schooling</h3>
+          <p>Dedicated, structured daily or weekly full-curriculum instruction tailored to home-schooled learners in Accra or online.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Flexible Support</span>
+          <h3>General Exam Preparation &amp; Online Tuition</h3>
+          <p>Customized revision plans, study skills, and flexible one-on-one online or in-person coaching for any school assessment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subjects Offered -->
+  <section id="subjects">
+    <div class="container">
+      <div class="section-header">
+        <span>Academic Coverage</span>
+        <h2>Subjects Offered</h2>
+        <p>Specialist tutors available across core, science, commercial, technology, and humanities subjects.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>Mathematics &amp; Sciences</h3>
+          <div class="subject-pill-wrap">
+            <span class="subject-pill">Mathematics</span>
+            <span class="subject-pill">Additional / Further Math</span>
+            <span class="subject-pill">Physics</span>
+            <span class="subject-pill">Chemistry</span>
+            <span class="subject-pill">Biology</span>
+            <span class="subject-pill">Integrated / General Science</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>English &amp; Languages</h3>
+          <div class="subject-pill-wrap">
+            <span class="subject-pill">English Language</span>
+            <span class="subject-pill">English Literature</span>
+            <span class="subject-pill">Reading &amp; Phonics</span>
+            <span class="subject-pill">Academic Writing</span>
+            <span class="subject-pill">French</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Business, Economics &amp; Humanities</h3>
+          <div class="subject-pill-wrap">
+            <span class="subject-pill">Economics</span>
+            <span class="subject-pill">Business Studies</span>
+            <span class="subject-pill">Accounting</span>
+            <span class="subject-pill">Social Studies</span>
+            <span class="subject-pill">Geography</span>
+            <span class="subject-pill">History</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Technology &amp; Test Skills</h3>
+          <div class="subject-pill-wrap">
+            <span class="subject-pill">ICT &amp; Computing</span>
+            <span class="subject-pill">Computer Science</span>
+            <span class="subject-pill">SAT Quantitative &amp; Verbal</span>
+            <span class="subject-pill">IELTS Academic &amp; General</span>
+            <span class="subject-pill">Homework &amp; Study Skills</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="subject-note">
+        Looking for another specific subject or elective? <strong>Contact us</strong>—we match students with specialist tutors across all primary, secondary, and sixth-form courses.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flexible Formats -->
+  <section id="formats" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span>Flexible Formats</span>
+        <h2>Available in Accra &amp; Online</h2>
+        <p>Choose the learning setup that fits your family's schedule and location best.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">In-Person Tuition</span>
+          <h3>Home Tuition Across Accra</h3>
+          <p>Our vetted, professional tutors come directly to the comfort and safety of your home in Accra.</p>
+          <ul>
+            <li>Distraction-free, face-to-face personal attention</li>
+            <li>Flexible weekday afternoon and weekend schedules</li>
+            <li>Regular progress feedback for parents</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Live Interactive Lessons</span>
+          <h3>Online Tuition Anywhere</h3>
+          <p>Learn from anywhere in Ghana or abroad through structured, interactive one-on-one online sessions.</p>
+          <ul>
+            <li>Digital whiteboards, shared notes, and past-paper walkthroughs</li>
+            <li>Zero commute time—ideal for busy student schedules</li>
+            <li>Recorded recaps and custom homework assignments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Booking Form -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span>Get Started</span>
+        <h2>Contact Us &amp; Request a Tutor</h2>
+        <p>Submit your inquiry directly via Netlify email or send it straight to our WhatsApp with one tap.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="contact-info-card">
+          <h3>Contact Us Now</h3>
+          <p>Ready to get started or have questions about subjects, schedules, and rates? Reach out directly by phone, WhatsApp, or email.</p>
+
+          <div class="contact-method">
+            <strong>Primary Phone / WhatsApp</strong>
+            <a href="tel:+233503137297">0503137297</a>
+          </div>
+
+          <div class="contact-method">
+            <strong>Secondary Phone / WhatsApp</strong>
+            <a href="tel:+233554808517">0554808517</a>
+          </div>
+
+          <div class="contact-method">
+            <strong>Email Address</strong>
+            <a href="mailto:thelaureatespro25@gmail.com">thelaureatespro25@gmail.com</a>
+          </div>
+
+          <div class="contact-method">
+            <strong>Service Coverage</strong>
+            <span>Available in Accra (In-Person) &amp; Online</span>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Request a Tutor</h3>
+
+          <!-- Netlify Forms + WhatsApp Dual-Action Form -->
+          <form id="tutorForm" name="tutor-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tutor-inquiry" />
+            <p style="display: none;">
+              <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="parentName">Parent or Student Name *</label>
+                <input type="text" id="parentName" name="parentName" placeholder="e.g., Ama Mensah" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., 050 123 4567" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="schoolLevel">School Level *</label>
+                <select id="schoolLevel" name="schoolLevel" required>
+                  <option value="Primary">Primary</option>
+                  <option value="Secondary (Lower)">Secondary (Lower)</option>
+                  <option value="Secondary (Upper)">Secondary (Upper)</option>
+                  <option value="AS / A-Level">AS / A-Level</option>
+                  <option value="PYP (IB Primary Years)">PYP (IB Primary Years)</option>
+                  <option value="MYP (IB Middle Years)">MYP (IB Middle Years)</option>
+                  <option value="DP (IB Diploma)">DP (IB Diploma)</option>
+                  <option value="Exam Prep Only">Exam Prep Only</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="curriculum">Curriculum / Exam / Program *</label>
+                <select id="curriculum" name="curriculum" required>
+                  <option value="IB (PYP / MYP / DP)">IB (PYP / MYP / DP)</option>
+                  <option value="Cambridge - Checkpoint">Cambridge - Checkpoint</option>
+                  <option value="Cambridge - IGCSE">Cambridge - IGCSE</option>
+                  <option value="Cambridge - AS / A-Level">Cambridge - AS / A-Level</option>
+                  <option value="GES - BECE">GES - BECE</option>
+                  <option value="GES - WASSCE">GES - WASSCE</option>
+                  <option value="SAT">SAT</option>
+                  <option value="IELTS">IELTS</option>
+                  <option value="Home Schooling">Home Schooling</option>
+                  <option value="Online Tuition">Online Tuition</option>
+                  <option value="General Exam Preparation">General Exam Preparation</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formatLocation">Preferred Format &amp; Location *</label>
+                <select id="formatLocation" name="formatLocation" required>
+                  <option value="In-Person Home Tuition (Accra)">In-Person Home Tuition (Accra)</option>
+                  <option value="Online Tuition">Online Tuition</option>
+                  <option value="Both / Flexible">Both / Flexible</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="parentEmail">Email Address (Optional)</label>
+                <input type="email" id="parentEmail" name="parentEmail" placeholder="e.g., parent@example.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subjectsDetails">Subjects Needed &amp; Accra Neighborhood (if in-person) *</label>
+              <textarea id="subjectsDetails" name="subjectsDetails" rows="4" placeholder="e.g., Mathematics, Physics, and English for IGCSE in East Legon; preferred days/times..." required></textarea>
+            </div>
+
+            <div class="button-group">
+              <button type="submit" class="btn-submit-email">Send Inquiry via Email</button>
+              <button type="button" id="sendWhatsappBtn" class="btn-submit-whatsapp">Send Inquiry via WhatsApp</button>
+            </div>
+
+            <p class="form-note">
+              Submit directly to <strong>thelaureatespro25@gmail.com</strong> via Netlify Forms or tap <strong>Send Inquiry via WhatsApp</strong> for an instant pre-filled chat.
+            </p>
+
+            <div id="formStatus" class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>The Laureates Home Tuition</strong> — Quality Home Tuition for Academic Excellence</p>
+    <p style="margin-top: 6px;">Available in Accra &amp; Online &bull; Call / WhatsApp: 0503137297 / 0554808517 &bull; thelaureatespro25@gmail.com</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/233503137297?text=Hello%20The%20Laureates%20Home%20Tuition%2C%20I%20would%20like%20to%20inquire%20about%20a%20tutor." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
+    <span>💬 Chat on WhatsApp</span>
+  </a>
+
+  <script>
+    const tutorForm = document.getElementById("tutorForm");
+    const formStatus = document.getElementById("formStatus");
+    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
+
+    // 1. Direct Netlify Forms Submission
+    tutorForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formStatus.className = "form-status";
+      formStatus.textContent = "Submitting your inquiry...";
+      formStatus.style.display = "block";
+
+      const formData = new FormData(tutorForm);
+
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString()
+      })
+        .then((response) => {
+          if (response.ok) {
+            formStatus.className = "form-status success";
+            formStatus.textContent = "Thank you! Your inquiry has been sent to The Laureates Home Tuition. We will reach out shortly.";
+            tutorForm.reset();
+          } else {
+            throw new Error("Submission failed");
+          }
+        })
+        .catch(() => {
+          formStatus.className = "form-status error";
+          formStatus.textContent = "Web form submission is only active on Netlify. Please click 'Send Inquiry via WhatsApp' or call 0503137297.";
+        });
+    });
+
+    // 2. Send Pre-Filled Inquiry Directly via WhatsApp
+    sendWhatsappBtn.addEventListener("click", function () {
+      const parentName = document.getElementById("parentName").value.trim() || "Not specified";
+      const phone = document.getElementById("phone").value.trim() || "Not specified";
+      const schoolLevel = document.getElementById("schoolLevel").value;
+      const curriculum = document.getElementById("curriculum").value;
+      const formatLocation = document.getElementById("formatLocation").value;
+      const parentEmail = document.getElementById("parentEmail").value.trim() || "Not specified";
+      const subjectsDetails = document.getElementById("subjectsDetails").value.trim();
+
+      if (!subjectsDetails) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = "Please enter the subjects needed and location details before sending via WhatsApp.";
+        document.getElementById("subjectsDetails").focus();
+        return;
+      }
+
+      const message =
+        `Hello The Laureates Home Tuition! I would like to request a tutor:
+
+` +
+        `*Parent / Student Name:* ${parentName}
+` +
+        `*Phone / WhatsApp:* ${phone}
+` +
+        `*School Level:* ${schoolLevel}
+` +
+        `*Curriculum / Program:* ${curriculum}
+` +
+        `*Preferred Format:* ${formatLocation}
+` +
+        `*Email:* ${parentEmail}
+` +
+        `*Subjects & Details:* ${subjectsDetails}`;
+
+      const whatsappNumber = "233503137297";
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
